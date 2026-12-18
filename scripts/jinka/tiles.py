@@ -1,4 +1,4 @@
-import json,math,sys
+import json,math,os,sys
 from shapely.geometry import shape,box
 from shapely.ops import unary_union
 from shapely.prepared import prep
@@ -8,7 +8,11 @@ def lat2y(a):r=math.radians(a);return (1-math.log(math.tan(r)+1/math.cos(r))/mat
 def x2lon(x):return x/N*360-180
 def y2lat(y):return math.degrees(math.atan(math.sinh(math.pi*(1-2*y/N))))
 def pref(path):
-    js=json.load(open(path));return unary_union([shape(f['geometry']).buffer(0) for f in js['features']])
+    """県境。data/boundary/detail/ に同名の詳細版があれば、簡略化版と合わせた範囲を返す（海岸・小島の抜け防止）。"""
+    d=os.path.join(os.path.dirname(path),'detail',os.path.basename(path));g=[]
+    for p in (path,d):
+        if os.path.exists(p):g+=[shape(f['geometry']).buffer(0) for f in json.load(open(p,encoding='utf-8'))['features']]
+    return unary_union(g)
 def tiles(U,buf):
     G=U.buffer(buf) if buf else U;P=prep(G);mnx,mny,mxx,mxy=G.bounds
     out={}

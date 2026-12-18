@@ -1,11 +1,12 @@
 """人家稠密の結果（jinka_<name>.txt）→ 多角形 → 県境+400mで切り抜き → <name>_dense.pkl
 使い方: python dense_all.py jinka_saga.txt N03-21_41_210101.json saga
 結果ファイルは1つ以上のブロックから成る（各ブロック先頭行は "L0,A1,dlo,dla,nx,ny"）。"""
-import numpy as np,cv2,json,sys,pickle
-from shapely.geometry import Polygon,shape
+import numpy as np,cv2,sys,pickle
+from shapely.geometry import Polygon
 from shapely.ops import unary_union
+from tiles import pref
 src,geo,name=sys.argv[1:4]
-L=open(src).read().strip().split('\n')
+L=open(src,encoding='utf-8').read().strip().split('\n')
 def block(hdr,rows):
     L0,A1,dlo,dla,nx,ny=hdr.split(',');L0,A1,dlo,dla=map(float,(L0,A1,dlo,dla));nx,ny=int(nx),int(ny)
     assert len(rows)==ny,(len(rows),ny)
@@ -39,7 +40,7 @@ for ln in L:
     else:rows.append(ln)
 P+=block(hdr,rows)
 G=unary_union(P)
-js=json.load(open(geo));U=unary_union([shape(x['geometry']).buffer(0) for x in js['features']]).buffer(.004)
+U=pref(geo).buffer(.004)
 G=G.intersection(U)
 pickle.dump(G,open(f'{name}_dense.pkl','wb'))
 gs=list(G.geoms) if hasattr(G,'geoms') else [G]

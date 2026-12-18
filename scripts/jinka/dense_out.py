@@ -24,4 +24,4 @@ for tol in (.0002,.00025,.0003,.00035,.0004,.0005):
     M=[Polygon(p.exterior.coords,[i.coords for i in p.interiors if Polygon(i).area*1.03e10>1e4]) for p in parts(G.simplify(tol))]
     n=npts(M);print('mymaps',tol,n,len(M))
     if n<46000 and len(M)<=2000:break
-open(f'send/{jp}_人家稠密の目安_Googleマイマップ用.kml','w').write(kml(M,title,True))
+open(f'send/{jp}_人家稠密の目安_Googleマイマップ用.kml','w',encoding='utf-8').write(kml(M,title,True))
