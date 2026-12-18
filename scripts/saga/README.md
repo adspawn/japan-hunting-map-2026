@@ -14,6 +14,7 @@
 | gsi_vector.py | 地理院ベクトルタイル（z12）の道路・水域を取得 → `vec.json` |
 | match.py | 原図と地理院の線を照合して補正式を作成 → `warp.json` |
 | export.py 出力先 | TKY2JGD変換＋補正 → KML / KMZ / マイマップ用KML、`area.csv` |
+| html.py | 福岡県のブラウザ版HTMLを雛形に、佐賀県のブラウザ版を作成（au圏外入りの出力は公開しない） |
 | look.py | 確認用の拡大表示（`--lab` で抽出結果を重ねる） |
 
 必要なパッケージ: numpy, opencv-python, scikit-image, scipy, shapely>=2.1, pyproj, tky2jgd, mapbox-vector-tile, pymupdf
